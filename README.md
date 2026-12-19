@@ -1,3 +1,36 @@
+<div dir="rtl">
+
+# واجهة برمجية لشبكة اجتماعية
+
+[English below](#social-media-api)
+
+واجهة REST لشبكة اجتماعية صغيرة: حسابات وتسجيل اجتماعي ومنشورات وتعليقات وإعجابات ومتابعة وحظر، مع إشعارات ومحادثة فورية عبر WebSocket. مبنية بـ Django REST Framework وتعمل كحزمة Docker Compose.
+
+## الميزات
+
+- **الحسابات:** تسجيل بالبريد مع رابط تفعيل، ودخول بـ JWT (access لمدة 5 ساعات وrefresh لمدة 10 أيام)، واستعادة كلمة المرور.
+- **الدخول الاجتماعي:** Google وTwitter وGitHub.
+- **المنشورات:** نص حتى 500 حرف ومرفقان كحد أقصى، وتعليقات وردود، وإعجاب واحد لكل مستخدم على كل عنصر.
+- **المتابعة والحظر:** من حظرتَه لا تقرأ منشوراته.
+- **الإشعارات والمحادثة:** عبر WebSocket، والرسائل تُحفظ بمهمة Celery.
+
+## التشغيل
+
+```bash
+cp .env_example .env     # عبّئ القيم
+docker compose up --build
+```
+
+التوثيق التفاعلي: `http://localhost:5000/api/swagger-ui/`
+
+## ملاحظات قبل الإنتاج
+
+قاعدة SQLite في `settings.py` رغم أن Compose يشغّل PostgreSQL، والكاش 24 ساعة بلا إبطال. التفاصيل بالإنجليزية أدناه.
+
+</div>
+
+---
+
 # Social Media API
 
 REST API for a small social network: accounts with email activation and social login, posts with attachments, nested comments, likes, follow and block, live notifications and one-to-one chat over WebSockets. Built with Django REST Framework and shipped as a Docker Compose stack with background workers and monitoring.
