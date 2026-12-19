@@ -135,6 +135,16 @@ Base path `/api/v1/`. Send `Authorization: Bearer <access>` except where noted. 
 | `WS /api/notifs/me` | Live notifications |
 | `WS /api/chat/<user1-user2>` | Chat room |
 
+## Screenshots
+
+| Swagger UI | ReDoc |
+|---|---|
+| ![Swagger UI](docs/screenshots/swagger.png) | ![ReDoc](docs/screenshots/redoc.png) |
+| **Django admin** | **Flower** (Celery) |
+| ![Django admin](docs/screenshots/admin.png) | ![Flower](docs/screenshots/flower.png) |
+
+![Prometheus](docs/screenshots/prometheus.png)
+
 ## Project layout
 
 ```
