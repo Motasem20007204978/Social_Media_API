@@ -33,6 +33,8 @@ docker compose up --build
 
 # Social Media API
 
+![Python](https://img.shields.io/badge/python-3.10-blue) ![Django](https://img.shields.io/badge/django-4.1.3-092E20) ![DRF](https://img.shields.io/badge/DRF-3.13.1-red) ![PostgreSQL](https://img.shields.io/badge/postgres-compose-336791) ![Docker](https://img.shields.io/badge/docker-compose-2496ED)
+
 REST API for a small social network: accounts with email activation and social login, posts with attachments, nested comments, likes, follow and block, live notifications and one-to-one chat over WebSockets. Built with Django REST Framework and shipped as a Docker Compose stack with background workers and monitoring.
 
 ## Features
@@ -70,7 +72,15 @@ Redis is the cache backend, the Celery broker and result backend, and the Channe
 
 ## Stack
 
-Django, Django REST Framework, SimpleJWT, Channels, Celery with Celery Beat and Flower, Redis, PostgreSQL, Gunicorn with Uvicorn workers, Nginx, django-prometheus, Prometheus with Nginx and Postgres exporters, drf-spectacular (Swagger UI and ReDoc), Docker and Docker Compose.
+| Layer | Technology and version |
+|---|---|
+| Language and runtime | Python 3.10 (`python:3.10-alpine` image) |
+| Web | Django 4.1.3, Django REST Framework 3.13.1, SimpleJWT 5.2.2, Channels 4.0.0, drf-spectacular 0.24.2 |
+| Background jobs | Celery 5.2.7 with Celery Beat and Flower, Redis 4.3.4 client |
+| Serving | Gunicorn 20.0.0 with Uvicorn 0.20.0 workers, Nginx |
+| Monitoring | django-prometheus 2.2.0, Prometheus with Nginx and Postgres exporters |
+| Database | PostgreSQL (`postgres:alpine`) via psycopg2 2.9.5 (see Notes before production) |
+| Infrastructure | Docker and Docker Compose, Redis (`redis:alpine`) |
 
 ## Quick start
 
@@ -162,9 +172,21 @@ docker-compose.yml          database, web, redis, celery, celery-beat, flower, n
 tests/                      .http request collections
 ```
 
+## Tests
+
+There are no automated tests yet; the `tests.py` files are almost empty. Manual request collections for each area are in `tests/*.http` (`auth`, `user_crud`, `users_control`, `post_crud`, `posts_actions`, `get_posts`) and run with the VS Code REST Client extension. Once tests exist, run them with:
+
+```bash
+docker compose exec web python manage.py test
+```
+
 ## Notes before production
 
 - `settings.py` uses SQLite; the PostgreSQL block is commented out. Enable it to match `docker-compose.yml`.
 - The 24 h `cache_page` on feeds, users and comments has no invalidation, so new posts and comments can appear late.
 - The Prometheus `api` job scrapes `/api/prometheus/metrics`; the app exposes `/api/prometheus`. Align them.
 - The `tests.py` files are almost empty. Permission rules (block, ownership) are the first to cover.
+
+## License
+
+No license file is included yet, so all rights are reserved by default. Add a `LICENSE` file (for example MIT) if you want others to reuse the code.
